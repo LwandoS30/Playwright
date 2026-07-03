@@ -1,6 +1,7 @@
-package com.qa.opencart;
+package com.qa.opencart.pages;
 
 import com.microsoft.playwright.Page;
+import com.qa.opencart.tests.LoginPage;
 
 public class HomePage {
     Page page;
@@ -9,6 +10,7 @@ public class HomePage {
     private String search = "input[name='search']";
     private  String searchIcon = "div#search button";
     private String searchPageHeader = "div#content h1";
+    private  String loginLink = "a:text('Login)";
 
     //page constructor
     public HomePage(Page page){
@@ -25,7 +27,7 @@ public class HomePage {
     //get page url
     public String getHomePageUrl(){
         String url = page.url();
-        System.out.println("The page url is: "+url);
+        System.out.println("The page url is: " + url);
         return url;
     }
 
@@ -34,8 +36,13 @@ public class HomePage {
         page.fill(search, productName);
         page.click(searchIcon);
         String header = page.textContent(searchPageHeader);
-        System.out.println("Search header: "+header);
+        System.out.println("Search header: " + header);
 
         return  header;
+    }
+
+    public LoginPage navigateToLogin(){
+        page.click(loginLink);
+        return new LoginPage();
     }
 }

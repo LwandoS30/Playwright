@@ -1,7 +1,7 @@
 package com.qa.opencart.base;
 
 import com.microsoft.playwright.Page;
-import com.qa.opencart.HomePage;
+import com.qa.opencart.pages.HomePage;
 import org.example.PlaywrightFactory;
 import org.junit.After;
 import org.junit.Before;
