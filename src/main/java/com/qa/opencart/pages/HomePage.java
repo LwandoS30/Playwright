@@ -16,21 +16,18 @@ public class HomePage {
     public HomePage(Page page){
         this.page = page;
     }
-
     //page action -> get pageTitle()
     public String gteHomePageTitle(){
         String title = page.title();
         System.out.println("Page title is: " + title);
         return title;
     }
-
     //get page url
     public String getHomePageUrl(){
         String url = page.url();
         System.out.println("The page url is: " + url);
         return url;
     }
-
     //do search functionality, using search(input-box), searchIcon - (button),
     public String doSearch(String productName){
         page.fill(search, productName);

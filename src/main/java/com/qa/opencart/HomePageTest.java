@@ -5,9 +5,9 @@ import com.qa.opencart.constants.Constants;
 import org.junit.Assert;
 import org.junit.Test;
 import org.testng.annotations.DataProvider;
+import java.util.Arrays;
 
 public class HomePageTest extends BaseTest {
-
 
     @Test
     public void homePageTitleTest(){
@@ -22,6 +22,13 @@ public class HomePageTest extends BaseTest {
                 {"iMac"},
                 {"Samsung"}
         };
+    }
+
+    @Test
+    public void searchTest2(){
+        String productName = Arrays.deepToString(getProductData());
+        String actualSearchHeader = homePage.doSearch(productName);
+        Assert.assertEquals(actualSearchHeader, "Search - "  + productName);
     }
 
     @Test

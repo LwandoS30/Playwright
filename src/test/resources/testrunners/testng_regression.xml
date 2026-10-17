@@ -5,7 +5,7 @@
 
     <test name="Open Cart Home Page Test">
         <classes>
-            <class name="com.qa.opencart.tests.HomePageTest" />
+            <class name="com.qa.opencart.HomePageTest" />
         </classes>
     </test>
 

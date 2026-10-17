@@ -1,4 +1,4 @@
-package org.example;
+package org.factory;
 
 import com.microsoft.playwright.*;
 
@@ -13,13 +13,25 @@ public class PlaywrightFactory {
    BrowserContext browserContext;
    Page page;
    Properties prop;
+   /*
+    * This method is used to initialize properties from config file*/
 
-
+   public Properties init_property(){
+      try{
+         FileInputStream ip = new FileInputStream("./src/test/resources/config.properties");
+         prop = new Properties();
+         prop.load(ip);
+      } catch (FileNotFoundException e) {
+         e.printStackTrace();
+      } catch (IOException e) {
+         e.printStackTrace();
+      }
+      return prop;
+   }
     public Page initBrowser(Properties prop){
 
        String browserName = prop.getProperty("browser").trim();
        System.out.println("Browser name is: "+ browserName);
-
        playwright = Playwright.create();
 
        switch (browserName.toLowerCase()){
@@ -37,28 +49,9 @@ public class PlaywrightFactory {
           default:
              System.out.println("Please enter the right browser name!...");
        }
-
        browserContext = browser.newContext();
        page = browserContext.newPage();
        page.navigate(prop.getProperty("url").trim());
-
        return page;
    }
-   /*
-   * This method is used to initialize properties from config file*/
-
-   public Properties init_property(){
-      try{
-         FileInputStream ip = new FileInputStream("./src/test/resources/config.properties");
-         prop = new Properties();
-         prop.load(ip);
-      } catch (FileNotFoundException e) {
-         e.printStackTrace();
-      } catch (IOException e) {
-          e.printStackTrace();
-      }
-
-      return prop;
-   }
-
 }

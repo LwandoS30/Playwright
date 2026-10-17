@@ -2,7 +2,10 @@ package com.qa.opencart.tests;
 
 import org.junit.Test;
 
-public class LoginPage extends BaseTest {
+import static com.qa.opencart.base.BaseTest.extent;
+import static com.qa.opencart.base.BaseTest.test;
+
+public class LoginPage {
 
     @Test
     public void loginTest(){
